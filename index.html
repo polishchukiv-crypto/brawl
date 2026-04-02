@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAWL HUB | Pro Tournament Agency</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent-color: #00F2FF; /* Cyber Blue */
+            --primary-yellow: #FFCB05;
+            --bg-dark: #0B0E14;
+            --card-bg: #161B22;
+            --input-bg: #21262D;
+            --brawl-red: #FF4B4B;
+            --gradient-main: linear-gradient(135deg, #00F2FF 0%, #006AFF 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; outline: none; }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* UNIQUE LOGO DESIGN */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-main);
+            border-radius: 12px;
+            transform: rotate(-10deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Lilita One';
+            font-size: 1.8rem;
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+
+        .logo-text {
+            font-family: 'Lilita One', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            background: linear-gradient(to bottom, #fff 40%, #ccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(11, 14, 20, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links button {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-left: 10px;
+        }
+
+        .nav-links .btn-login {
+            background: var(--gradient-main);
+            border: none;
+            color: var(--bg-dark);
+        }
+
+        .nav-links button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* LOGIN MODAL SECTION */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            display: none; /* Hidden by default */
+        }
+
+        .auth-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .auth-card h2 {
+            font-family: 'Lilita One';
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: #888;
+text-transform: uppercase;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background: var(--input-bg);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Lilita One';
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--bg-dark);
+            margin-top: 10px;
+        }
+
+        /* UTILS */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <div class="logo-icon">B</div>
+        <div class="logo-text">BRAWL HUB</div>
+    </div>
+    <div class="nav-links">
+        <button onclick="toggleAuth()">Browse Tournaments</button>
+        <button class="btn-login" onclick="toggleAuth()">Sign In</button>
+    </div>
+</header>
+
+<div id="authModal" class="auth-overlay">
+    <div class="auth-card">
+        <h2>PLAYER LOGIN</h2>
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" placeholder="Enter your platform name">
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••">
+        </div>
+        <button class="btn-submit" onclick="closeAuth()">LOG IN</button>
+        <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">Don't have an account? <span style="color: var(--accent-color); cursor: pointer;">Register</span></p>
+    </div>
+</div>
+
+<script>
+    function toggleAuth() {
+        document.getElementById('authModal').style.display = 'flex';
+    }
+    function closeAuth() {
+        document.getElementById('authModal').style.display = 'none';
+        alert('Successfully logged in! (Demo Mode)');
+    }
+</script>
+<main style="margin-top: 100px; padding: 40px 5%;">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 60px;">
+            <div class="nav-card" onclick="showSection('browse')">
+                <h3 style="font-family: 'Lilita One'; font-size: 2rem; margin: 0;">BROWSE ALL TOURNAMENTS</h3>
+                <p>Join battles created by players worldwide and win rewards.</p>
+            </div>
+            <div class="nav-card" onclick="showSection('create')" style="border-color: var(--primary-yellow);">
+                <h3 style="font-family: 'Lilita One'; font-size: 2rem; margin: 0; color: var(--primary-yellow);">CREATE TOURNAMENT</h3>
+                <p>Host your own championship, set rules, and manage players.</p>
+            </div>
+        </div>
+
+        <section id="createSection" class="content-section">
+            <div class="form-container">
+                <h2 style="font-family: 'Lilita One'; font-size: 2.5rem; color: var(--accent-color); margin-bottom: 10px;">HOST NEW EVENT</h2>
+                <p style="color: #aaa; margin-bottom: 30px;">Fill in the details to start your professional tournament.</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                    <div>
+                        <div class="input-group">
+                            <label>Tournament Title</label>
+                            <input type="text" id="tourName" placeholder="e.g. Winter Pro League">
+                        </div>
+                        <div class="input-group">
+                            <label>Detailed Description (Rules & Prizes)</label>
+                            <textarea id="tourDesc" placeholder="Write everything players need to know..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Your Brawl Stars ID</label>
+                            <input type="text" id="bsId" placeholder="#PR0L0G1C">
+                            <p class="hint-text">⚠️ MAKE SURE: "Friend Requests" are ENABLED in your game settings!</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="input-group">
+                            <label>Player Capacity</label>
+                            <div class="custom-select-wrapper">
+                                <select id="playerCount">
+                                    <script>
+                                        for(let i=6; i<=24; i++) {
+                                            document.write(`<option value="${i}">${i} Players</option>`);
+                                        }
+                                    </script>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Game Mode (Ranked Rotation Only)</label>
+                            <select id="gameMode">
+                                <option value="Brawl Ball">Brawl Ball</option>
+                                <option value="Gem Grab">Gem Grab</option>
+                                <option value="Heist">Heist</option>
+                                <option value="Bounty">Bounty</option>
+                                <option value="Hot Zone">Hot Zone</option>
+                                <option value="Knockout">Knockout</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Your Telegram Handle (Direct Link)</label>
+                            <input type="text" id="tgUser" placeholder="@username">
+                        </div>
+
+                        <div class="rules-box">
+                            <strong>PLATFORM RULES:</strong>
+                            <ul>
+                                <li>3vs3 Modes Only (No Basket/Air Brawl).</li>
+                                <li>Power League Format (Draft Pick).</li>
+<li>Best of 3 Maps to win the set.</li>
+                                <li>Organizer must provide screenshots of results.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-submit" style="margin-top: 30px;" onclick="publishTournament()">PUBLISH TOURNAMENT</button>
+            </div>
+        </section>
+
+        <section id="browseSection" class="content-section hidden">
+             <h2 style="font-family: 'Lilita One'; font-size: 2.5rem; margin-bottom: 30px;">ACTIVE TOURNAMENTS</h2>
+             <div id="tournamentGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;">
+                 </div>
+        </section>
+
+    </main>
+
+    <style>
+        /* NEW STYLES FOR PART 2 */
+        .nav-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .nav-card:hover {
+            transform: scale(1.02);
+            background: #1d232b;
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(0, 242, 255, 0.1);
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: var(--input-bg);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            color: white;
+            padding: 15px;
+            font-family: inherit;
+            resize: none;
+        }
+        textarea:focus { border-color: var(--accent-color); }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            background: var(--input-bg);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            appearance: none;
+        }
+
+        .hint-text {
+            color: var(--brawl-red);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        .rules-box {
+            background: rgba(0, 242, 255, 0.05);
+            border: 1px dashed var(--accent-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+        .rules-box ul {
+            margin: 10px 0 0 18px;
+            padding: 0;
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        .content-section { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+    <script>
+        function showSection(type) {
+            document.getElementById('createSection').classList.add('hidden');
+            document.getElementById('browseSection').classList.add('hidden');
+            
+            if(type === 'create') document.getElementById('createSection').classList.remove('hidden');
+            if(type === 'browse') document.getElementById('browseSection').classList.remove('hidden');
+        }
+
+        function publishTournament() {
+            // Basic Logic to show it's working
+            const name = document.getElementById('tourName').value;
+            if(!name) return alert("Please enter Tournament Name!");
+            
+            alert("Tournament Published Successfully!");
+            showSection('browse');
+        }
+    </script>
+<section id="browseSection" class="content-section hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <h2 style="font-family: 'Lilita One'; font-size: 3rem; text-shadow: 0 5px 15px rgba(0,0,0,0.3);">ACTIVE TOURNAMENTS</h2>
+                <div style="background: var(--card-bg); padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                    <span style="color: var(--accent-color); font-weight: 800;" id="tourCount">3</span> Live Events
+                </div>
+            </div>
+
+            <div id="tournamentGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px;">
+                
+                <div class="tour-card">
+                    <div class="tour-banner b-ball">BRAWL BALL</div>
+                    <div class="tour-info">
+                        <h3>Galaxy Masters Cup</h3>
+                        <p class="tour-meta">Organizer ID: <span>#VLR9921</span></p>
+                        <div class="slots-info">
+                            <span>Slots Filled: 12/24</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
+                        </div>
+                        <div class="tour-footer">
+                            <span class="format-tag">BO3 Maps</span>
+                            <button class="btn-join" onclick="openDetails()">VIEW DETAILS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-card">
+                    <div class="tour-banner g-grab">GEM GRAB</div>
+                    <div class="tour-info">
+                        <h3>Diamond League S2</h3>
+                        <p class="tour-meta">Organizer ID: <span>#L882GG0</span></p>
+                        <div class="slots-info">
+                            <span>Slots Filled: 8/16</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
+                        </div>
+                        <div class="tour-footer">
+                            <span class="format-tag">Power League</span>
+                            <button class="btn-join">VIEW DETAILS</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    <style>
+        /* NEW STYLES FOR PART 3 */
+        .tour-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .tour-banner {
+            padding: 15px;
+            font-family: 'Lilita One';
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--bg-dark);
+        }
+
+        /* Mode Colors */
+        .b-ball { background: #ff4b4b; }
+        .g-grab { background: #a349eb; }
+        .h-zone { background: #00f2ff; }
+
+        .tour-info { padding: 25px; }
+        .tour-info h3 { margin: 0 0 10px 0; font-size: 1.4rem; font-weight: 800; }
+        
+        .tour-meta { font-size: 0.8rem; color: #888; margin-bottom: 20px; }
+        .tour-meta span { color: var(--accent-color); font-weight: 600; }
+
+        .slots-info { margin-bottom: 25px; }
+        .slots-info span { font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 8px; }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-main);
+            box-shadow: 0 0 10px var(--accent-color);
+}
+
+        .tour-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+        }
+
+        .format-tag {
+            font-size: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: #ccc;
+        }
+
+        .btn-join {
+            background: var(--accent-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: 'Lilita One';
+            cursor: pointer;
+            color: var(--bg-dark);
+            transition: 0.2s;
+        }
+
+        .btn-join:hover { background: #fff; transform: scale(1.05); }
+    </style>
+
+    <script>
+        // Updated Logic for Publishing
+        function publishTournament() {
+            const name = document.getElementById('tourName').value;
+            const desc = document.getElementById('tourDesc').value;
+            const bsId = document.getElementById('bsId').value;
+            const players = document.getElementById('playerCount').value;
+            const mode = document.getElementById('gameMode').value;
+            const tg = document.getElementById('tgUser').value;
+
+            if(!name  !bsId  !tg) {
+                alert("🔴 Please fill in Name, Player ID and Telegram!");
+                return;
+            }
+
+            const grid = document.getElementById('tournamentGrid');
+            const newCard = document.createElement('div');
+            newCard.className = 'tour-card';
+            
+            // Dynamic Banner Class
+            let bannerClass = 'b-ball';
+            if(mode === 'Gem Grab') bannerClass = 'g-grab';
+            if(mode === 'Hot Zone') bannerClass = 'h-zone';
+
+            newCard.innerHTML = `
+                <div class="tour-banner ${bannerClass}">${mode.toUpperCase()}</div>
+                <div class="tour-info">
+                    <h3>${name}</h3>
+                    <p class="tour-meta">Organizer ID: <span>${bsId}</span></p>
+                    <div class="slots-info">
+                        <span>Slots Filled: 1/${players}</span>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 5%;"></div></div>
+                    </div>
+                    <div class="tour-footer">
+                        <span class="format-tag">Power League BO3</span>
+                        <button class="btn-join" onclick="alert('Join request sent to ${tg}')">JOIN NOW</button>
+                    </div>
+                </div>
+            `;
+
+            grid.prepend(newCard);
+            
+            // Success Effect
+            alert("🚀 Tournament Published to the Global List!");
+            showSection('browse');
+            
+            // Update counter
+            const count = document.getElementById('tourCount');
+            count.innerText = parseInt(count.innerText) + 1;
+        }
+    </script>
+<div id="detailsModal" class="details-overlay">
+        <div class="details-card">
+            <button class="close-btn" onclick="closeDetails()">&times;</button>
+            
+            <div class="details-header">
+                <span id="modalMode" class="mode-badge">BRAWL BALL</span>
+                <h2 id="modalTitle">Tournament Name</h2>
+            </div>
+
+            <div class="details-grid">
+                <div class="details-info">
+                    <div class="info-block">
+                        <h4>DESCRIPTION</h4>
+                        <p id="modalDesc">No description provided.</p>
+                    </div>
+
+                    <div class="info-block warning-block">
+                        <h4>⚠️ IMPORTANT SETTINGS</h4>
+                        <p>Make sure <strong>"Accept Friend Requests"</strong> is ENABLED in your Brawl Stars settings. Otherwise, the organizer cannot invite you to the lobby!</p>
+                    </div>
+
+                    <div class="info-block rules-summary">
+                        <h4>RANKED RULES (POWER LEAGUE)</h4>
+                        <ul>
+                            <li>Format: <strong>Best of 3 Sets</strong></li>
+                            <li>Draft Pick: Enabled</li>
+                            <li>Banned Brawlers: Per map rotation</li>
+                            <li>Modes: 3vs3 Ranked Pool only</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="details-actions">
+                    <div class="organizer-box">
+                        <p>ORGANIZER ID</p>
+                        <h3 id="modalBsId">#VLR9921</h3>
+                    </div>
+
+                    <div class="slots-status">
+                        <p>CURRENT FILL</p>
+                        <h2 id="modalSlots">12 / 24 Players</h2>
+                    </div>
+
+                    <a href="#" id="modalTgLink" target="_blank" class="btn-tg">
+                        CONTACT VIA TELEGRAM
+                    </a>
+                    <button class="btn-apply" onclick="confirmJoin()">REGISTER FOR TOURNAMENT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* MODAL STYLES */
+        .details-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .details-card {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 900px;
+            border-radius: 30px;
+            border: 2px solid var(--accent-color);
+            position: relative;
+            padding: 40px;
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px; right: 30px;
+            background: none; border: none;
+            color: white; font-size: 3rem;
+            cursor: pointer;
+        }
+
+        .details-header { margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
+        .mode-badge { background: var(--brawl-red); padding: 5px 15px; border-radius: 8px; font-family: 'Lilita One'; font-size: 0.9rem; }
+        .details-header h2 { font-family: 'Lilita One'; font-size: 3rem; margin: 15px 0 0 0; color: var(--primary-yellow); }
+
+        .details-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+        
+        .info-block { margin-bottom: 25px; }
+        .info-block h4 { color: var(--accent-color); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 10px; }
+        .info-block p { color: #ccc; line-height: 1.6; }
+
+        .warning-block { background: rgba(255, 75, 75, 0.
+1); border: 1px solid var(--brawl-red); padding: 15px; border-radius: 12px; }
+        .rules-summary ul { color: #aaa; font-size: 0.9rem; padding-left: 20px; }
+
+        .details-actions { background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; text-align: center; }
+        .organizer-box { margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; }
+        .organizer-box p { font-size: 0.7rem; color: #888; margin: 0; }
+        .organizer-box h3 { color: white; font-family: 'Lilita One'; font-size: 1.8rem; margin: 5px 0; }
+
+        .btn-tg {
+            display: block;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .btn-tg:hover { background: #00aaff; transform: translateY(-3px); }
+
+        .btn-apply {
+            width: 100%;
+            background: var(--gradient-main);
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-family: 'Lilita One';
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--bg-dark);
+        }
+    </style>
+
+    <script>
+        // Data Store (Simple Mockup)
+        let currentTournamentData = null;
+
+        function openDetails() {
+            // In a real app, you'd pull data from an object. 
+            // For the video, we'll fill it with the static or last created info.
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function closeDetails() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+
+        function confirmJoin() {
+            alert("✅ SUCCESS!\nYour registration request has been sent to the organizer. Check your Telegram!");
+            closeDetails();
+        }
+
+        // Connect the "View Details" to dynamic data
+        // For the video demo, this fills the modal with whatever is in the inputs
+        window.addEventListener('click', function(e) {
+            if(e.target.classList.contains('btn-join')) {
+                const name = document.getElementById('tourName').value || "Galaxy Masters Cup";
+                const desc = document.getElementById('tourDesc').value || "Professional Power League tournament. Best of 3 sets on every map. No toxic behavior allowed.";
+                const bsId = document.getElementById('bsId').value || "#VLR9921";
+                const players = document.getElementById('playerCount').value || "24";
+                const tg = document.getElementById('tgUser').value || "@BrawlManager";
+                const mode = document.getElementById('gameMode').value || "Brawl Ball";
+
+                document.getElementById('modalTitle').innerText = name;
+                document.getElementById('modalDesc').innerText = desc;
+                document.getElementById('modalBsId').innerText = bsId;
+                document.getElementById('modalSlots').innerText = 1 / ${players} Players;
+                document.getElementById('modalMode').innerText = mode.toUpperCase();
+                document.getElementById('modalTgLink').href = "https://t.me/" + tg.replace('@', '');
+                
+                document.getElementById('detailsModal').style.display = 'flex';
+            }
+        });
+    </script>
